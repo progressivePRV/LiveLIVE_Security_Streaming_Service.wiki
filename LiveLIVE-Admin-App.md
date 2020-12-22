@@ -39,7 +39,7 @@ Admin will land on this page after login if there is an already created Channel.
 
 ### `Design`
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg" width="200" height="395"><br> [Edit Channel](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg)<br>
-<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Strea" width="200" height="395"><br> [Create Channel]()
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Create_New_User_admin.jpeg" width="200" height="395"><br> [Create Channel]()
 
 Both above pages are actually implemented in a single activity.
 - Admin will land on the Create Channel page after login if there is no previously created Channel.
@@ -64,10 +64,6 @@ On this page user can do three things:
 - The authorized user should be a minimum of 1, maximum of 4, and no duplicate users, failing this server will not allow to create/edit the channel.
 - Pressing clicking on the "EDIT STREAM" button will check for the above-mentioned validations.
 
-3. ## **Create/Edit Channel**
-
-### `Design`
-<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg" width="200" height="395"><br>
 
 4. ## **Create User**
 
@@ -106,3 +102,5 @@ This activity will be called when an admin is trying to create a new user. Upon 
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_start_broadcast.jpeg" width="200" height="395"><br>
 
 This activity is called when an admin clicks on the "Start Stream" button on the channel info activity. It will start broadcasting video and audio content over the specific channel using the mobile camera. In this view, we have the option to flip between the front and rear camera to broadcast the video content. It also provides a button to "Stop Broadcast", which will stop streaming the audio and video content on that specific channel and return the admin to the channel info activity. 
+
+### `Implementation`
