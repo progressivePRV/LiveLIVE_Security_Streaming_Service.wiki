@@ -2,7 +2,7 @@
 
 For more information about LiveLIVE User App [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/LiveLIVE-Users-App)
 
-For more information about LiveLIVE Streaming App [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki)
+For more information about LiveLIVE Streaming/Admin App [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/LiveLIVE-Admin-App)
 
 For more information about LiveLIVE Node.js Server [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/Node.js-Server)
 
