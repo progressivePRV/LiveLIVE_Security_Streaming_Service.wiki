@@ -214,4 +214,4 @@ We have used MongoDB database for our application. The database resides on an At
 - users : Arrays of user emails ids. These are users who are authorized to view the channel broadcast
 - isBroadcasting : Boolean variable which specifies if the admin in currently broadcasting on the channel
 
-The user images are stored using Firebase Storage. The images are fetched from firebase to verify/validate them in the APIs. 
+**3. The user images are stored using Firebase Storage. The images are fetched from firebase to verify/validate them in the APIs.**
