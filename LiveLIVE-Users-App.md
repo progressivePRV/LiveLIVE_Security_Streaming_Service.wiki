@@ -145,3 +145,32 @@ public interface StreamsDAO {
 ## Use of ViewModel
 This app also uses [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel), a class used for storing Data for Activity, and Activity can get Data back if gets destroyed for some reasons(like the rotation of device).<br>
 For this app ViewModel Class is used As Mediator(as suggested by documentation) between Room and Activities and Fragments.
+
+### `Design`
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/User_Fav_Stream_List.jpeg" width="200" height="395"><br>
+
+As shown in the above screenshot, this is the favorite streams list page to which the users are authorized to view.
+
+### `Implementation`
+
+> * User will be able to see the list of favorite streams that the user is authorized to view.
+> * User has the option to un-favorite the streams and the list will be deleted from the Favorite Streams.
+
+### `Data Design`
+- All things about the room are explained above.
+
+3. ## **Stream Viewing Page**
+
+### `Design`
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/User_Downstream.jpeg" width="200" height="395"><br>
+
+As shown in the above screenshot, this is the viewing page where the user can downstream the channels.
+
+### `Implementation`
+
+
+
+### `Data Design`
+
+
+
