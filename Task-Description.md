@@ -21,14 +21,14 @@ This page will provide a description of the tasks performed by each team member.
 
 | Task | Description |
 | :--- | :---------- |
-| Login | Implemented login and logout functionality for user and admin app using supporting APIs. Implemented shared storage for saving token after successful login |
-| Logout | Implemented logout functionality for user and admin app |
-| Face Authentication | In the apps, developed the mechanism to click user image in real time and implemented the detection and similarity verification of these images using supporting APIs. |
-| Rooms Database | Developed the Rooms framework and queries for storing/retrieving/deleting favorite user channels |
+| Login | Implemented the login functionality for user and admin app using supporting APIs. Implemented shared preference for saving the tokens after successful login | Used the tokens to validate and based on the token living time the user is logged in automatically the next time when the user tries to open the app. |
+| Logout | Implemented logout functionality for user and admin app | Deleted the tokens from the shared preference when the user logs out so that the user will not be logged in automatically again. |
+| Face Authentication | In the apps, developed the mechanism to click user images in real-time and implemented the detection and similarity verification of these images using supporting APIs. | The Images are stores in the firebase. Only the original image at the time of created will be stored permanently in the firebase, the copy image that is stored when the user tries to do face authentication will be deleted immediately after the users face is authenticated. |
+| Rooms Database | Created Database in Andorid using Rooms and implemented queries for storing/retrieving/deleting favorite user channels |
 | Fragments | Implemented the tab layout using fragments and recycler views for the user app to display all user streams and user favorite streams |
-| Search Functionality | Implemented Channel Search functionality for user app using supporting APIs|
-| Creating/Editing Channels | Developed the functionality of admin app to create and edit channel information using supporting APIs|
-| Creating Users | Implemented functionality to create new users using the admin app by providing name, age, email, password and a valid user profile image | 
+| Search Functionality | Implemented Channel Search functionality for user app using supporting APIs. |
+| Creating/Editing Channels | Developed the functionality of admin app to create and edit channel information using supporting APIs. |
+| Creating Users | Implemented functionality to create new users using the admin app by providing name, age, email, password, and a valid user profile image. | Whenever the admin captures the face, first an API is called to verify is the uploaded image has a valid face and once it is verified only then the user image is stored in the original. |
 | Managing Firebase images | Developed the mechanism to manage various user images required for face detection and verification in both user and admin apps. |
 | Managing Permissions | Integrated the mechanism to seek suitable user permissions before app proceeds with its functionality (if not already granted)
 
