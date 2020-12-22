@@ -28,34 +28,166 @@ Let's now discuss the API end points in details:
 | No.         | Verb                 | Endpoint |
 | :---------  | :------------------- | :--------|
 | 1 | GET | 206.81.0.65:3000/api/v1/login/admins |
-| | | This endpoint allows an admin to login  to the |
+
+   Header:
+   {Authorization:Basic <base64encoded_username:password>}
+This endpoint allows an admin to login to the streaming app using a pre-issued username and password. Upon successful login, the admin info along with channel info for the admin (if present) will be returned along with a token having a time to live of 24 hours. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 2 | GET | 206.81.0.65:3000/api/v1/admin/profile |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint will allow an admin to fetch their own profile information, based on which token is passed to it.
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 3 | POST | 206.81.0.65:3000/api/v1/admin/channels |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+    
+    Body:
+    {
+      "channelName":"new channel",
+      "channelId":"789011",
+      "users":[
+        "aditi@gmail.com",
+        "anirban@gmail.com"
+      ]
+    }
+The following data needs to be provided to create an admin channel. At a time, an admin can own only one channel. Hence this endpoint will allow them to create a channel only if they do not have an existing channel. For a channel, an admin can add only 1 to 4 existing users. Duplicate users or non-existant users in the users list will not be tolerated by this endpoint. This endpoint will create the channel only in our application  database and not on liveSwitch. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 4 | PUT | 206.81.0.65:3000/api/v1/admin/channels |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+    
+    Body:
+    {
+      "channelName":"new channel",
+      "users":[
+        "aditi@gmail.com",
+        "anirban@gmail.com"
+      ]
+    }
+The admin is allowed to change the users and channel name of their existing channel using this endpoint. For a channel, an admin can add only 1 to 4 existing users. Duplicate users or non-existant users in the users list will not be tolerated by this endpoint
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 5 | DELETE | 206.81.0.65:3000/api/v1/admin/channels |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint will allow an admin to delete the channel they own (if they do own a channel).
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 6 | GET | 206.81.0.65:3000/api/v1/admin/channels |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint fetches the channel created by the logged in admin, if they own one.
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 7 | POST | 206.81.0.65:3000/api/v1/admin/users |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+    
+    Body:
+    {
+      "name":"anirban acharya",
+      "age":"25",
+      "email":"anirban@gmail.com",
+      "password":"user123"
+    }
+An admin is allowed to create new users if they wish. The following data needs to be provided to create a new user. In order for a user to be registered, they need to be more than 10 years of age, need a unique email id and a password having length of 6 to 20 characters. This registered user can now be used by any admin to add as an authorized user to their channel. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 8 | PUT | 206.81.0.65:3000/api/v1/admin/broadcasting |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+    
+    Body:
+    {
+      "isBroadcasting":true
+    }
+This endpoint allows an admin to change a channel's broadcasting status or true or false. This comes into play if an admin attempts to broadcasts video content from two separate devices over the same channel. This API will restrict them from doing so.
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 9 | POST | 206.81.0.65:3000/api/v1/admin/verifyFace |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+    
+    Body:
+    {
+      "url":<image_url>
+    }
+This endpoint will be called when the streaming app is trying to create a new user. Along with other information, the admin also needs to set an image while creating the user. This is the image which will then be used to face verify the user during login into the viewing app. Hence before the streaming app saves this image, we make sure that the clicked photo has only one face present in it using this API. This API uses the Microsoft Face DETECT API to confirm the number of valid faces in the image. The Microsoft Face DETECT API returns a faceId and a set of attributes for every face present in the image. If the number of faces fetched from this api less than or greater than 1, then the image is not treated as a valid image and the user will be asked to user another image for the purpose. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 10 | GET | 206.81.0.65:3000/api/v1/admin/verifyUser?email=<email_id> |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint helps an admin identify if an email id belongs to a valid user in the database or not. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 11 | GET | 206.81.0.65:3000/api/v1/login/users |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Basic <base64encoded_email:password>}
+This endpoint will allow a user to take the first step towards login to the viewing application using a registered email id and password. If the email id and password match to an existing user, a token having a time to live of 5 minutes will be issued to the user, which will be used to proceed to the next step of user verification. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 12 | POST | 2206.81.0.65:3000/api/v1/user/verifyFace |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+
+    Body:
+    {
+      "url1_token":"77c1ddf1-136c-40d9-9ce1-9bd1410d1bf7",
+      "url2_token":"77c1ddf1-136c-40d9-9ce1-9bd1410d1bf7"
+    }
+The next step of user verification is face verification. Two image url tokens (firebase storage) are required for endpoint. Using these tokens and the user id, a firebase image URL will be generated by the endpoint. This endpoint will make sure that the faces of the user trying to login and the registered user are the same. If they are the same, a token of 1 hour will be issued to the user for further user. In order to verify to faces, we use the following two Microsoft API:
+   1. Face Detect API
+   2. Face Verify API
+Face Detect API, detects the faces from the two provided user images generates a faceId for each of them. If invalid an invalid and or less than or grater than 1 face in either image is encountered, an appropriate error is sent in the response. Else we proceed to verify the two faces detected. 
+The Face Verify API now takes the two faceIds generated by the Face Detect API and compares them for similarity. It returns a boolean "isIdentical" as the response. If the boolean is false, the faces don't match, else they match. Along with the boolean "isIdentical", a % confidence of that decision is also returned. We use this information to verify a face to be similar in our application.  
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 13 | GET | 206.81.0.65:3000/api/v1/user/profile |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint allows a user to fetch their profile information. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 14 | GET | 206.81.0.65:3000/api/v1/user/channels |
-| | | smxdcnds |
+
+    Header:
+    {Authorization:Bearer <token>}
+This endpoint allows a user to fetch the list of channels they are authorized to use. It also allows a user to specify a query param called "channelName". This query param when specified will filter the results by channel name. 
+
+| No.         | Verb                 | Endpoint |
+| :---------  | :------------------- | :--------|
 | 15 | GET | 206.81.0.65:3000/api/v1/appConfig |
-| | | smxdcnds |
-| 16 | GET | 206.81.0.65:3000/api/v1/login/admins |
-| | | smxdcnds |
+
+    Header:
+    {apiKey:<key>}
+This endpoint connects to live switch to fetch all the keys required to access liveSwitch features. In order to do so, a liveSwitch API key needs to be passed into the arguments. Using this key, we will hit a liveSwitch endpoint to get the application config and we will then return the same in our API response.
