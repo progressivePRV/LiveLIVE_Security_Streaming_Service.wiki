@@ -168,9 +168,26 @@ As shown in the above screenshot, this is the viewing page where the user can do
 
 ### `Implementation`
 
-
+For viewing a channel, App needs to create a remote media Object of RemoteMedia Class.
+- Remote media object will prepare for getting remote video and audio data.
+- Remote media will prepare a decoder for decoding audio and video.
+- Remote media will prepare the output device (you can also say sink).
+To use the Remote media we need a Connection to the channel.
+- To create a connection to the channel App uses the "Helper" object, which under the hood it uses [LiveSwitch SDK](https://help.frozenmountain.com/docs/liveswitch/clients/android)
+- Helper object will only get the audio and video feed from the channel.
+- Helper object will use RemoteMedia object and perform getting remote media and setting up the output device.
+- Using remote media Helpwe object will get the video feed and show it on screen.
 
 ### `Data Design`
 
+There are many asynchronous tasks which can be briefly named as:
+- registering the user
+- joining the channel
+- getting a connection
+- getting output media devices
+- getting the media feeds.
 
+As these tasks depend upon each other we need an interface to manage the function calls.
+For that, we created an interface in Helper Class and implemented it on Activity.
+As soon as a task is over it will call a function in Activity and which can then start the next task.
 
