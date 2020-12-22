@@ -31,7 +31,7 @@ Let's now discuss the API end points in details:
 
    Header:
    {Authorization:Basic <base64encoded_username:password>}
-This endpoint allows an admin to login to the streaming app using a pre-issued username and password. Upon successful login, the admin info along with channel info for the admin (if present) will be returned along with a token having a time to live of 24 hours. 
+This endpoint allows an admin to login to the streaming app using a pre-issued username and password. Upon successful login, the admin info along with channel info for the admin (if present) will be returned along with a token having a time to live of 24 hours. The admin password is hashed and salted, hence we use the bcrypt.js library to verify the provided password with the saved one.
 
 | No.         | Verb                 | Endpoint |
 | :---------  | :------------------- | :--------|
@@ -106,7 +106,7 @@ This endpoint fetches the channel created by the logged in admin, if they own on
       "email":"anirban@gmail.com",
       "password":"user123"
     }
-An admin is allowed to create new users if they wish. The following data needs to be provided to create a new user. In order for a user to be registered, they need to be more than 10 years of age, need a unique email id and a password having length of 6 to 20 characters. This registered user can now be used by any admin to add as an authorized user to their channel. 
+An admin is allowed to create new users if they wish. The following data needs to be provided to create a new user. In order for a user to be registered, they need to be more than 10 years of age, need a unique email id and a password having length of 6 to 20 characters. This registered user can now be used by any admin to add as an authorized user to their channel. While saving the user to the database, the user password will be hashed and salted for security, using the bcrypt.js library.
 
 | No.         | Verb                 | Endpoint |
 | :---------  | :------------------- | :--------|
@@ -148,7 +148,7 @@ This endpoint helps an admin identify if an email id belongs to a valid user in 
 
     Header:
     {Authorization:Basic <base64encoded_email:password>}
-This endpoint will allow a user to take the first step towards login to the viewing application using a registered email id and password. If the email id and password match to an existing user, a token having a time to live of 5 minutes will be issued to the user, which will be used to proceed to the next step of user verification. 
+This endpoint will allow a user to take the first step towards login to the viewing application using a registered email id and password. If the email id and password match to an existing user, a token having a time to live of 5 minutes will be issued to the user, which will be used to proceed to the next step of user verification. The user password is hashed and salted, hence we use the bcrypt.js library to verify the provided password with the saved one.
 
 | No.         | Verb                 | Endpoint |
 | :---------  | :------------------- | :--------|
@@ -191,3 +191,27 @@ This endpoint allows a user to fetch the list of channels they are authorized to
     Header:
     {apiKey:<key>}
 This endpoint connects to live switch to fetch all the keys required to access liveSwitch features. In order to do so, a liveSwitch API key needs to be passed into the arguments. Using this key, we will hit a liveSwitch endpoint to get the application config and we will then return the same in our API response.
+
+## Database Design
+
+We have used MongoDB database for our application. The database resides on an Atlas cloud cluster.
+
+**1. The database has a users collection which will store the following fields when a user is created.**
+
+- _id : Unique id assigned to the user 
+- name : Name of the created user
+- age : Age of the user (greater than 10)
+- email : Unique email ID of the user
+- password : Hashed and salted password of the user.
+
+**2. The database has a channels collection which will store the following fields when a channel is created. Since each admin can create only one channel at a time, the admin and channel info are saved together here.**
+
+- _id : Unique id assigned to the admin 
+- username : Unique username of the admin
+- password : Hashed and salted password of admin
+- channelId : Id of channel created by admin
+- channelName : Name of channel created by admin
+- users : Arrays of user emails ids. These are users who are authorized to view the channel broadcast
+- isBroadcasting : Boolean variable which specifies if the admin in currently broadcasting on the channel
+
+The user images are stored using Firebase Storage. The images are fetched from firebase to verify/validate them in the APIs. 
