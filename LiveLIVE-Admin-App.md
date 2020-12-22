@@ -69,7 +69,7 @@ On this page user can do three things:
 ### `Design`
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg" width="200" height="395"><br>
 
-3. ## **Create User*
+4. ## **Create User**
 
 ### `Design`
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_User.jpeg" width="200" height="395"><br>
@@ -99,3 +99,10 @@ This activity will be called when an admin is trying to create a new user. Upon 
 - All these validations are done after admin clicks on "Add User" button.
 - While uploading a photo the photo will be checked for a valid face. The clicked image should contain one and only one valid face to proceed further. If less than or greater than 1 valid faces are encountered, an error will be displayed and admin cannot proceed to creating the new user.
 - This check will be done after a photo is clicked by the camera and is selected as the photo for the profile. 
+
+5. ## **Start/Stop Broadcasting**
+
+### `Design`
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_start_broadcast.jpeg" width="200" height="395"><br>
+
+This activity is called when an admin clicks on the "Start Stream" button on the channel info activity. It will start broadcasting video and audio content over the specific channel using the mobile camera. In this view, we have the option to flip between the front and rear camera to broadcast the video content. It also provides a button to "Stop Broadcast", which will stop streaming the audio and video content on that specific channel and return the admin to the channel info activity. 
