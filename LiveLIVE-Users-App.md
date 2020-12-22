@@ -176,7 +176,7 @@ To use the Remote media we need a Connection to the channel.
 - To create a connection to the channel App uses the "Helper" object, which under the hood it uses [LiveSwitch SDK](https://help.frozenmountain.com/docs/liveswitch/clients/android)
 - Helper object will only get the audio and video feed from the channel.
 - Helper object will use RemoteMedia object and perform getting remote media and setting up the output device.
-- Using remote media Helpwe object will get the video feed and show it on screen.
+- Using remote media Helper object will get the video feed and show it on screen.
 
 ### `Data Design`
 
