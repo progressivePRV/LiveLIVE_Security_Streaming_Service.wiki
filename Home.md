@@ -16,6 +16,6 @@ For information about the task distribution, please [click here](https://github.
 
 [Admin App Prototype](https://xd.adobe.com/view/a27c3731-8312-45a7-8d8a-01f12889dbfc-f72f/)
 
-[Youtube Demo Video]()
+[Youtube Demo Video](https://youtu.be/65ht_y_FqxI)
 
 [Trello Task Board](https://trello.com/b/Q1uXwhJK/amad-board)
