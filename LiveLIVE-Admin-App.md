@@ -39,6 +39,6 @@ Admin will land on this page after login if there is an already created Channel.
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg" width="200" height="395"><br> [Edit Channel](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg)<br>
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Strea" width="200" height="395"><br> [Create Channel]()
 
-Both above pages are actually implemented in single activity.
-- Admin will land on Creat Channel page after login if there is no previously created Channel.
-- Admin will land on Edit Channel page after Admin press edit button on [Channel Information]() page.
+Both above pages are actually implemented in a single activity.
+- Admin will land on Create Channel page after login if there is no previously created Channel.
+- Admin will land on the Edit Channel page after Admin press the edit button on [Channel Information](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/LiveLIVE-Admin-App#channel-information) page.
