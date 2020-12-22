@@ -6,6 +6,8 @@ For more information about LiveLIVE Streaming App [click here](https://github.co
 
 For more information about LiveLIVE Node.js Server [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/Node.js-Server)
 
+For information about the task distribution, please [click here](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/wiki/Task-Description) 
+
 ## **External Links**
 
 [Project Presentation](https://drive.google.com/file/d/1mMr2Ajiu2_xBMRDU-ne58PMmwaSxWZWP/view?usp=sharing)
