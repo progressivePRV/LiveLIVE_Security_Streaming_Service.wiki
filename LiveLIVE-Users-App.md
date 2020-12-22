@@ -65,3 +65,83 @@ As shown in the above screenshot, this is the streams list page to which the use
 ### Favorite Streams
 
 Before we begin to explain about this screen we would like to give a short introduction about Rooms.
+
+We are using [Room](https://developer.android.com/jetpack/androidx/releases/room) for our on-device database.
+- In the below document "database" and "on-device database" are used interchangeably.
+### `Short description for Room`
+- It is a layer over [SQLite](https://developer.android.com/training/data-storage/sqlite) database, Room help for use SQLite with less boilerplate.
+- Room helps us to create a small(but great functionalities) on-device database.
+- We can perform CRUD operations on the database using the room.
+
+## Using Room
+1. To use Database we need to create a table, using Room we can do that using a class(called as **"Entity"**) with attributes(variables ) are as a column and datatype of variables as a column datatype.
+ - This app is about storing Orders which are favorite to the user, hence we are storing Order with user id and channel-id and user-id combinedly is a composite key.
+ ### Entity Class
+```
+@Entity(primaryKeys = {"user_id","channelId"})
+public class Streams {
+
+    @NonNull
+    String _id;
+
+    @NonNull
+    String user_id;
+
+    @NonNull
+    String channelId;
+
+    @NonNull
+    String channelName;
+}
+```
+2. Second we need a **DAO**(data access object) class. It will be used for querying the database. In this class, we need to write every possible query that we need to run the app. (Every Insert, Update, and Delete queries).
+ - We need 4 queries for this app. 
+  1. Insert an Stream.
+  2. Delete an Stream.
+  3. Every Stream for a Specific user (we have used **LiveData** for that)
+  4. Find a Specific Stream for User (to check if a specific stream is there for a specific user)
+ ### DAO class
+```
+@Dao
+public interface StreamsDAO {
+
+    @Insert
+    void insert(Streams streams);
+
+    @Delete
+    int delete(Streams deleteStream);
+
+    @Query("Select * from `Streams` where user_id=:user_id and channelId=:channel_id")
+    Streams findStreamWhereIdAndUserId(String user_id, String channel_id);
+
+    @Query("Select * from `Streams` where user_id=:user_id")
+    LiveData<List<Streams>> FindAllStreamsForUser(String user_id);
+
+}
+```
+
+3. Third we need Database Class, which will provide you database instance on which we can query(using DAO). It is best practice to have one instance of Database in use for the whole app.
+ - As suggested before there should be only one Database instance for the whole app, we are returning the same instance if it is present in the app.
+  ### Database Constructor
+```
+    static RoomDataBase getDatabase(final Context ctx){
+        if (instance == null){
+            synchronized (RoomDataBase.class){
+                if (instance == null){
+                    instance = Room.databaseBuilder(ctx.getApplicationContext(), RoomDataBase.class,"room_database")
+                            // wipes and rebuilds instead of migrating
+                            // if no migration object
+                            .fallbackToDestructiveMigration()
+                            .addCallback(roomCallback)
+                            .build();
+                }
+            }
+        }
+        return instance;
+    }
+
+```
+## `Note: every query should not be performed on UI Thread`
+## Use of ViewModel
+This app also uses [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel), a class used for storing Data for Activity, and Activity can get Data back if gets destroyed for some reasons(like the rotation of device).<br>
+For this app ViewModel Class is used As Mediator(as suggested by documentation) between Room and Activities and Fragments.
