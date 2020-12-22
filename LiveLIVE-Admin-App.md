@@ -104,3 +104,29 @@ This activity will be called when an admin is trying to create a new user. Upon 
 This activity is called when an admin clicks on the "Start Stream" button on the channel info activity. It will start broadcasting video and audio content over the specific channel using the mobile camera. In this view, we have the option to flip between the front and rear camera to broadcast the video content. It also provides a button to "Stop Broadcast", which will stop streaming the audio and video content on that specific channel and return the admin to the channel info activity. 
 
 ### `Implementation`
+
+For Broadcasting to a channel, App needs to create a localMedia Object of LocalMedia Class.
+- LocalMedia object will prepare for getting local video feed from the camera and audio feed from the microphone.
+- LocalMedia will prepare an encoder for encoding audio and video.
+- LocalMedia will attach the output of the video feed to preview on-screen and also provide feeds(video and audio) to send on upstream (broadcast on the channel).
+
+To use the LocalMedia object we need a Connection to the channel.
+- To create a connection to the channel App uses the "Helper" object, which under the hood it uses [LiveSwitch SDK](https://help.frozenmountain.com/docs/liveswitch/clients/android)
+- Helper object will only send the audio and video feed to the channel.
+- Helper object will use the LocalMedia object and perform getting local media(video and audio feed) and setting them up(encoding) for upstream.
+- Using LocalMedia Helper object App will send the video feed and audio and show it on screen.
+
+### `Data Design`
+
+There are many asynchronous tasks which can be briefly named as:
+- registering the user
+- joining the channel
+- setting up a connection
+- setting LocalMedia devices(inputs: camera and microphone)
+- sending the media feeds to stream.
+
+As these tasks depend upon each other we need an interface to manage the function calls.
+For that, we created an interface in Helper Class and implemented it on "Activity".
+As soon as a task is over it will call a function in "Activity" and which can then start the next task.
+
+
