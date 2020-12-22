@@ -42,3 +42,6 @@ This page will provide a description of the tasks performed by each team member.
 | Deleting channels | Implemented deleting of admin channels using supporting APIs.
 | Implementing chips for user email IDs | Implemented chips for adding/removing/displaying a list of users authorized for viewing a channel in the admin app
 | UI Modification | Implemented the complete UI ramp up for both the admin and user apps. Integrated Material Design and Logo animations in both apps |
+
+
+**For detailed information of our task distribution, please visit our [Trello board](https://trello.com/b/Q1uXwhJK/amad-board)**
