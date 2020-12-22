@@ -68,3 +68,34 @@ On this page user can do three things:
 
 ### `Design`
 <img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_Stream.jpeg" width="200" height="395"><br>
+
+3. ## **Create User*
+
+### `Design`
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_Service/blob/main/LiveImages/Admin_Create_User.jpeg" width="200" height="395"><br>
+
+This activity will be called when an admin is trying to create a new user. Upon entering all valid information and uploading a user photo with one face only, a user can be successfully be created. 
+
+### `Implementation`
+
+> * In order to create a user, we need to provide the following information
+ - name of user
+ - age of user
+ - email id of user
+ - password for the user
+ - image for the user
+> * When clicking on the user image, a camera intent will be displayed where the user can click a photo and upload it as the user profile image. This image can be updated multiple times before user is created.
+> * Finally, clicking the "Add User" button will create the new user is all the provided data is valid
+> * Clicking the cancel button will just go back without saving the user 
+> * If any of the fields are left empty while trying to create a user, an appropriate error will be displayed.
+
+### `Data Design`
+
+- The name of the user should be specified (should not be empty) in order to create a new user
+- The age should be an integer with a value greater than 10. This means that a registered user should not be less than 11 years of age.
+- A unique email id should be provided to create a new user. Upon not doing so, admin cannot proceed to create the new user.
+- A password with a minimum length of 6 characters and maximum length of 20 characters needs to specified in order to create a user
+- A valid user image should be present
+- All these validations are done after admin clicks on "Add User" button.
+- While uploading a photo the photo will be checked for a valid face. The clicked image should contain one and only one valid face to proceed further. If less than or greater than 1 valid faces are encountered, an error will be displayed and admin cannot proceed to creating the new user.
+- This check will be done after a photo is clicked by the camera and is selected as the photo for the profile. 
