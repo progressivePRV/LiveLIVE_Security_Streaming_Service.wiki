@@ -198,6 +198,9 @@ We have used MongoDB database for our application. The database resides on an At
 
 **1. The database has a users collection which will store the following fields when a user is created.**
 
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/Users.png" width="1000" height="500"><br>
+[Users collection schema](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/Users.png)
+
 - _id : Unique id assigned to the user 
 - name : Name of the created user
 - age : Age of the user (greater than 10)
@@ -205,6 +208,9 @@ We have used MongoDB database for our application. The database resides on an At
 - password : Hashed and salted password of the user.
 
 **2. The database has a channels collection which will store the following fields when a channel is created. Since each admin can create only one channel at a time, the admin and channel info are saved together here.**
+
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/Channels.png" width="1000" height="500"><br>
+[Channels collection schema](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/Channels.png)
 
 - _id : Unique id assigned to the admin 
 - username : Unique username of the admin
@@ -215,3 +221,6 @@ We have used MongoDB database for our application. The database resides on an At
 - isBroadcasting : Boolean variable which specifies if the admin in currently broadcasting on the channel
 
 **3. The user images are stored using Firebase Storage. The images are fetched from firebase to verify/validate them in the APIs.**
+
+<img src="https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/User_Firebase.png" width="1000" height="500"><br>
+[Firebase Storage](https://github.com/progressivePRV/LiveLIVE_Security_Streaming_service/blob/main/LiveImages/User_Firebase.png)
